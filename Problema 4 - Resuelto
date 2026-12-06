@@ -1,0 +1,80 @@
+#Nombres: Jaider Sleider Torres
+#Grupo: 213022_1046
+#Programa: Ingeria en sistemas
+#Centro: ZCBC - Facatativa
+catalogo = [
+    ["Interstellar", 2014, 8.7, "Ciencia ficcion"],
+    ["Spider-Man: Into the Spider-Verse", 2018, 8.4, "Animacion"],
+    ["Parasite", 2019, 8.6, "Drama"],
+    ["Dune", 2021, 8.0, "Ciencia ficcion"],
+    ["Oppenheimer", 2023, 8.5, "Drama"],
+    ["Coco", 2017, 8.2, "Animacion"],
+    ["The Batman", 2022, 7.9, "Accion"],
+    ["Everything Everywhere All at Once", 2022, 8.1, "Ciencia ficcion"],
+    ["El libro de la vida", 2014, 7.3, "Animacion"],
+    ["Proyecto Hail Mary", 2026, 8.5, "Ciencia ficcion"]
+]
+
+
+# Funcion para contar los titulos que cumplen los criterios
+def contar_titulos(catalogo, umbral_calificacion, anio_limite):
+    contador = 0
+
+    for titulo in catalogo:
+        anio = titulo[1]
+        calificacion = titulo[2]
+
+        if calificacion >= umbral_calificacion and anio >= anio_limite:
+            contador += 1
+
+    return contador
+
+
+# Se utiliza "anio" como nombre de variable por convencion.
+
+# Calcular el rango de años disponible en el catalogo
+anios_disponibles = [pelicula[1] for pelicula in catalogo]
+anio_min_catalogo = min(anios_disponibles)
+anio_max_catalogo = max(anios_disponibles)
+
+# Solicitar los criterios de busqueda
+try:
+    calificacion_minima = float(
+        input("Ingresa la calificacion minima (1 a 10): ")
+    )
+
+    anio_minimo = int(
+        input(f"Ingresa el año minimo ({anio_min_catalogo} - {anio_max_catalogo}): ")
+    )
+
+    # Validar que la calificacion este entre 1 y 10
+    if calificacion_minima < 1 or calificacion_minima > 10:
+        raise ValueError
+
+    # Validar que el año este dentro del rango del catalogo
+    if anio_minimo < anio_min_catalogo or anio_minimo > anio_max_catalogo:
+        print("Año fuera de rango. Se utilizara el año por defecto (2018).")
+        anio_minimo = 2018
+
+except ValueError:
+    print("Entrada no valida. Se utilizaran los valores por defecto:")
+    print("Calificacion >= 8.0 y año >= 2018.")
+
+    calificacion_minima = 8.0
+    anio_minimo = 2018
+
+
+# Ejecucion de la funcion
+total_titulos = contar_titulos(
+    catalogo,
+    calificacion_minima,
+    anio_minimo
+)
+
+
+# Mostrar el resultado
+print("\nRESULTADO DE LA BUSQUEDA")
+print("---" * 4)
+print("Calificacion minima:", calificacion_minima)
+print("Año minimo:", anio_minimo)
+print("Total de titulos que cumplen ambos criterios:", total_titulos) 
