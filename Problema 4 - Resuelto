@@ -74,7 +74,7 @@ total_titulos = contar_titulos(
 
 # Mostrar el resultado
 print("\nRESULTADO DE LA BUSQUEDA")
-print("---" * 4)
+print("---" * 7)
 print("Calificacion minima:", calificacion_minima)
 print("Año minimo:", anio_minimo)
 print("Total de titulos que cumplen ambos criterios:", total_titulos) 
